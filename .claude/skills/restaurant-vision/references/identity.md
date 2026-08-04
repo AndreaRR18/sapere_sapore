@@ -71,7 +71,7 @@ lecturing, takes the food seriously but not themselves.
 ## Visual identity
 
 The website uses an **elegant dark** direction, implemented in `css/main.css`
-(note: `css/style.css` is a dead file, loaded by no page):
+(the site's only stylesheet):
 
 - **Palette:** deep slate background (`#2b3037`) with slate surfaces (`#343a43`)
   and a darker footer band (`#23272d`); brass accents (`#c2a368` / `#d8bd8b`);

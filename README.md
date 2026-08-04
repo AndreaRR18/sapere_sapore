@@ -43,8 +43,7 @@ Cucina creativa di pesce, piatti originali e abbinamenti inediti nati dalle espe
 │   └── main.js          # Entry point JavaScript (ES module)
 ├── 
 ├── css/
-│   ├── main.css         # Foglio di stile del sito (~33KB) - l'unico caricato
-│   └── style.css        # File morto: non referenziato da nessuna pagina
+│   └── main.css         # Unico foglio di stile del sito
 ├── 
 ├── assets/
 │   ├── favicon.svg       # Icona del sito

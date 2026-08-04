@@ -28,10 +28,9 @@ python3 -m http.server 8000
 │   └── 404.html             # Not-found page (a Vite build entry point)
 │
 ├── Source
-│   ├── src/main.js          # JS entry (ES module, minimal)
+│   ├── src/main.js          # JS entry (ES module) — progressive enhancement only
 │   ├── css/
-│   │   ├── main.css         # The stylesheet (~33 KB) — the only one loaded
-│   │   └── style.css        # DEAD FILE: referenced by no page (see note below)
+│   │   └── main.css         # The one and only stylesheet
 │   └── assets/
 │       ├── favicon.svg
 │       └── images/
@@ -58,10 +57,17 @@ python3 -m http.server 8000
     └── .github/workflows/deploy.yml   # GitHub Pages deploy
 ```
 
-### ⚠️ `css/style.css` is dead
+### Unused-but-intended assets
 
-No HTML page links it. `css/main.css` is the only stylesheet in use. Edit
-`main.css`; do not assume changes to `style.css` have any effect.
+Three images are shipped in the repo but referenced by no page. They are **not
+dead** — `restaurant-vision/references/website-plan.md` lists them as planned
+work, so do not delete them:
+
+| Asset | Planned use |
+|-------|-------------|
+| `logo/logo.jpg` | Replace the "S" monogram in nav + footer |
+| `restaurant/restaurant_2.jpg` | "La storia" teaser section |
+| `certificates/italian_accademy.png` | Second chef credential on the chef page |
 
 ### ⚠️ `.vibe/skills/` mirrors `.claude/skills/` — keep them in sync
 
@@ -150,7 +156,19 @@ persistent WhatsApp reservation bar.
 ## 🚀 Deployment
 
 GitHub Pages via `.github/workflows/deploy.yml` on push to `main`.
-`.nojekyll` keeps Pages from processing the output.
+
+> **⚠️ The deploy does NOT run `npm run build`.** The workflow copies the raw
+> sources (`*.html`, `css/`, `src/`, `assets/`) into `_site/` and publishes
+> those. What ships is the source, unbundled and unminified — `dist/` is never
+> deployed.
+>
+> Consequences worth knowing:
+> - Vite is a **local dev convenience only**; `npm run build` is a check that
+>   things still compile, not a release step.
+> - Edits to `css/main.css` and `src/main.js` go live exactly as written, so
+>   they must run natively in the browser (no bare module imports, no TS).
+> - Any new top-level file or directory must be added to the `cp` line in
+>   `deploy.yml` or it will not be published.
 
 - **Repository**: https://github.com/AndreaRR18/sapere_sapore
 - **Published site**: https://andrearr18.github.io/sapere_sapore/

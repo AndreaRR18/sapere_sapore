@@ -53,8 +53,7 @@ Sapore è Sapere/
 │   └── main.js          # Main JavaScript entry point (ES module)
 ├── 
 ├── css/
-│   ├── main.css         # Main stylesheet (30KB+ - new design)
-│   └── style.css        # Old stylesheet (10KB - backup)
+│   └── main.css         # The site's only stylesheet
 ├── 
 ├── assets/
 │   ├── favicon.svg       # Site icon

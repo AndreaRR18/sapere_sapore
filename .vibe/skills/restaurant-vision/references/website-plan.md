@@ -2,7 +2,7 @@
 
 The concrete roadmap to take the current scaffold to the finished site. Built on the
 established stack (**pure HTML + CSS, no JS runtime, GitHub Pages**) and the
-elegant-dark theme in `css/style.css`. Apply the [vision](vision.md),
+elegant-dark theme in `css/main.css`. Apply the [vision](vision.md),
 [identity](identity.md), and [tone-of-voice](tone-of-voice.md) throughout.
 
 ## Current state (done)
