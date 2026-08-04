@@ -70,15 +70,17 @@ lecturing, takes the food seriously but not themselves.
 
 ## Visual identity
 
-The website uses an **elegant dark** direction, already established in `css/style.css`:
+The website uses an **elegant dark** direction, implemented in `css/main.css`
+(the site's only stylesheet):
 
-- **Palette:** charcoal/near-black background (`#14110f`), warm gold accents
-  (`#c9a24b` / `#e3c987`), ivory text (`#ece6dd`), muted warm grey for secondary text.
-  Gold = the spark of *sapore*; dark = the depth and seriousness of *sapere*.
-- **Typography:** serif headings (Georgia/Times) for craft and tradition; clean
+- **Palette:** deep slate background (`#2b3037`) with slate surfaces (`#343a43`)
+  and a darker footer band (`#23272d`); brass accents (`#c2a368` / `#d8bd8b`);
+  ivory text (`#ece8de`) with cool grey for secondary text (`#a8aeb8`).
+  Brass = the spark of *sapore*; the dark slate = the depth and seriousness of *sapere*.
+- **Typography:** Cormorant Garamond serif headings for craft and tradition; Jost
   sans-serif body for clarity and modernity. The pairing itself echoes *sapere + sapore*.
-- **Logo mark:** a circular gold "S" monogram; full wordmark renders the *è* in gold to
-  spotlight the wordplay.
+- **Logo mark:** a hexagonal ivory mark carrying a slate "S"; the full wordmark renders
+  the *è* in brass to spotlight the wordplay.
 - **Imagery:** dark, moody, close-up food photography; warm light; plenty of negative
   space. Let dishes and the chef be the heroes. (Assets live in `assets/images/`.)
 - **Texture & space:** generous whitespace, thin gold dividers, subtle hover lifts.

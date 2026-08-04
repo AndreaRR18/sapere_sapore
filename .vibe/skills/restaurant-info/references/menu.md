@@ -16,32 +16,35 @@
 
 | Piatto | Prezzo |
 |--------|--------|
-| Ostriche | € 3 al pezzo |
-| Gamberi fritti e hummus di ceci ^ | € 15,00 |
-| Insalata di mare ^ | € 16,00 |
+| Ostriche farfalline | € 3 al pezzo |
+| Ostriche Gillardeau | € 9 al pezzo |
+| Crocchette fritte di baccalà mantecato, crema di patate dolci e cipolle rosse marinate ^ | € 16,00 |
+| Insalata di mare ^ | € 17,00 |
 | Tagliatelle di seppia, pomodorini alla brace, scamorza affumicata e salsa bbq ^ | € 18,00 |
 | Crudo di salmone stagionato con crema di avocado agrodolce e crumble agli agrumi ^ | € 18,00 |
-| Tartare di tonno marinata con salsa di soia e tabasco, e semi di sesamo tostati ^ | € 21,00 |
+| Tartare di tonno tagliata al coltello, sale, pepe e olio buono con semi di sesamo tostati ^ | € 21,00 |
 
 ## Primi Piatti
 
 | Piatto | Prezzo |
 |--------|--------|
-| Tagliolini all'uovo con scampi e vaniglia ^ | € 15,00 |
-| Gnocchetti di patate con baccalà, zucchine alla scapece e feta greca affumicata ^ | € 18,00 |
-| Lasagna bianca con salmone, spinacino, basilico e mozzarella ^ (senza lattosio) | € 18,00 |
-| Fettuccine allo scoglio ^ | € 20,00 |
+| Tagliolini all'uovo con scampi e vaniglia ^ | € 18,00 |
+| Calamarata con calamari, datterino giallo e limone ^ | € 20,00 |
 | Ravioli con gamberi e capesante, bisque alleggerita, olio al basilico, taralli e limone ^ | € 20,00 |
+| Gnocchetti di patate allo scoglio ^ | € 22,00 |
 
 ## Secondi Piatti
 
 | Piatto | Prezzo |
 |--------|--------|
-| Kebab di tonno con yogurt e menta, insalata di finocchi, arancia e zenzero ^ | € 18,00 |
-| Baccalà alla brace con patate al forno al rosmarino ^ | € 20,00 |
-| Pesce spada alla brace, pesto di melanzane, mandorle e limone e pomodori secchi ^ | € 22,00 |
-| Spiedino di seppia dorata con indivia belga e uvetta e crumble al lime ^ | € 24,00 |
+| Salmone alla brace con zucchine al forno ^ | € 20,00 |
+| Baccalà alla brace con ceci, rosmarino e limone ^ | € 22,00 |
+| Pesce spada al forno con patate, pomodorini, capperi e olive ^ | € 24,00 |
 | Frittura di calamari ^ | € 24,00 |
+| Pescato del giorno in base al mercato | € 7 all'etto |
+
+> Il pescato del giorno viene servito intero e non è previsto il porzionamento
+> da parte del personale.
 
 ## Dessert
 

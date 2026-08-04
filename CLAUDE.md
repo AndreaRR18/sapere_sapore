@@ -1,191 +1,187 @@
-# Sapore è Sapere - Agent Configuration Reference
+# Sapore è Sapere — Agent Configuration Reference
 
-> **Agent Configuration for Claude and Vibe**
-
-This document provides a complete reference for the agent configuration system used in the Sapore è Sapere restaurant website project.
+> Primary technical reference for the Sapore è Sapere restaurant website.
+> This file is the source of truth for structure, design system, and workflow.
 
 ## 🎯 Quick Start
 
-This project uses a modular agent configuration with a clear hierarchy:
+```bash
+npm install
+npm run dev          # http://localhost:3000
+npm run build        # → dist/
+npm run preview      # http://localhost:4173
 
+# No-dependency alternative
+python3 -m http.server 8000
 ```
-.
-├── AGENT.md              # Root reference (points to ai/AGENT.md)
-├── ai/
-│   └── AGENT.md          # Complete technical documentation (PRIMARY)
-├── .claude/              # Claude Agent skills
-│   └── skills/
-│       ├── restaurant-info/    # Canonical restaurant data
-│       │   ├── SKILL.md
-│       │   └── references/
-│       │       ├── business-info.md
-│       │       ├── menu.md
-│       │       └── chef-and-wine.md
-│       └── restaurant-vision/  # Brand and design guidelines
-│           ├── SKILL.md
-│           └── references/
-│               ├── identity.md
-│               ├── vision.md
-│               ├── tone-of-voice.md
-│               └── website-plan.md
-└── .vibe/                # Vibe agent skills
-    └── skills/
-        └── restaurant-vision/  # Additional brand context
-            ├── SKILL.md
-            └── references/
-                └── [same as .claude/restaurant-vision]
-```
-
-## 📚 Primary Configuration Files
-
-### 1. ai/AGENT.md - Complete Technical Documentation
-**Purpose**: Master configuration file containing:
-- Complete website structure
-- Page-by-page technical breakdown
-- Design system (colors, typography, layout)
-- Development workflow
-- Content organization
-- Responsive design details
-- Accessibility features
-- Performance optimizations
-- Deployment instructions
-
-**Use this file for**: Complete technical understanding, development guidelines, architecture decisions
-
-### 2. .claude/skills/restaurant-info/SKILL.md
-**Purpose**: Canonical restaurant data and facts
-**Key References**:
-- `references/business-info.md` - Business information, contacts, opening hours
-- `references/menu.md` - Complete menu with categories, prices, allergen information
-- `references/chef-and-wine.md` - Chef Marco Taglione biography, Marika Urbani info, wine pairing prices
-
-**Use this for**: All factual content about the restaurant
-
-### 3. .claude/skills/restaurant-vision/SKILL.md
-**Purpose**: Brand vision, identity, and tone guidelines
-**Key References**:
-- `references/identity.md` - Brand pillars, visual identity
-- `references/vision.md` - Website purpose, goals, target audiences
-- `references/tone-of-voice.md` - Writing style, principles, vocabulary
-- `references/website-plan.md` - Implementation roadmap
-
-**Use this for**: Brand consistency, messaging, voice and tone decisions
-
-### 4. .vibe/skills/restaurant-vision/SKILL.md
-**Purpose**: Additional brand context for Vibe agent
 
 ## 🏗️ Project Structure
 
-### Directory Layout
-
 ```
-sapore-esapere/
-├── HTML Pages (6)
-│   ├── index.html           # Home - Hero, cuisine, story, tasting CTA
-│   ├── ristorante.html      # Restaurant - Story, atmosphere, philosophy
-│   ├── chef.html            # Chef Marco Taglione + Marika Urbani bio
-│   ├── menu.html            # Complete menu with HACCP compliance
-│   ├── vini.html            # Wine selection, 100+ labels, pairings
-│   └── contatti.html        # Contact, hours, location, reservations
+.
+├── HTML pages (6 files — 5 in the nav, plus a 404)
+│   ├── index.html           # Home
+│   ├── chef.html            # Chef Marco Taglione + Marika Urbani
+│   ├── menu.html            # Full menu
+│   ├── vini.html            # Wine list
+│   ├── contatti.html        # Contact, hours, location
+│   └── 404.html             # Not-found page (a Vite build entry point)
 │
-├── Source Code
-│   ├── src/main.js          # JavaScript entry (ES module, minimal)
+├── Source
+│   ├── src/main.js          # JS entry (ES module) — progressive enhancement only
 │   ├── css/
-│   │   ├── main.css         # Primary stylesheet (30KB+ dark theme)
-│   │   └── style.css        # Legacy stylesheet (10KB backup)
+│   │   └── main.css         # The one and only stylesheet
 │   └── assets/
 │       ├── favicon.svg
 │       └── images/
-│           ├── restaurant/   # Interior photos
-│           ├── chef_taglione/ # 5 chef photos
-│           ├── dishes/       # 6 dish photos
-│           ├── wines/        # 16+ wine photos
-│           ├── certificates/ # 2 chef certifications
-│           └── logo/         # Brand logo
+│           ├── restaurant/    (2)
+│           ├── chef_taglione/ (5)
+│           ├── dishes/        (6)
+│           ├── wines/         (16)
+│           ├── certificates/  (2)
+│           └── logo/          (1)
 │
-├── Agent Configuration
-│   ├── ai/AGENT.md         # PRIMARY technical documentation
-│   ├── .claude/skills/      # Restaurant data & brand guidelines
-│   └── .vibe/skills/        # Additional brand context
+├── Agent configuration
+│   ├── CLAUDE.md            # This file — primary reference
+│   ├── AGENT.md             # Thin pointer to this file
+│   ├── .claude/skills/      # Claude skills (canonical content)
+│   └── .vibe/skills/        # Vibe skills — a MIRROR of .claude/skills
 │
-└── Project Management
-    ├── package.json
-    ├── vite.config.js
+└── Project files
+    ├── package.json         # Vite 5.x
+    ├── vite.config.js       # Multi-page build config
     ├── README.md
     ├── README-VITE.md
     ├── .gitignore
     ├── .nojekyll
-    └── .github/
+    └── .github/workflows/deploy.yml   # GitHub Pages deploy
 ```
 
-### Pages Summary
+### Unused-but-intended assets
 
-| Page | Purpose | Key Features |
-|------|---------|--------------|
-| `index.html` | Home | Hero, cucina highlights, story, tasting menu CTA |
-| `ristorante.html` | Restaurant | Story, atmosphere, philosophy, 3 feature cards |
-| `chef.html` | Chef | Marco Taglione bio, 9-career-stop timeline, Marika Urbani, certifications |
-| `menu.html` | Menu | Degustazione Sapere (5 courses, 50€), wine pairings, categories, allergen compliance |
-| `vini.html` | Wine | 100+ labels, regional organization (Piemonte, Toscana, Bianchi), pairing options |
-| `contatti.html` | Contact | Complete hours, address, Google Maps placeholder, social links |
+Three images are shipped in the repo but referenced by no page. They are **not
+dead** — `restaurant-vision/references/website-plan.md` lists them as planned
+work, so do not delete them:
+
+| Asset | Planned use |
+|-------|-------------|
+| `logo/logo.jpg` | Replace the "S" monogram in nav + footer |
+| `restaurant/restaurant_2.jpg` | "La storia" teaser section |
+| `certificates/italian_accademy.png` | Second chef credential on the chef page |
+
+### ⚠️ `.vibe/skills/` mirrors `.claude/skills/` — keep them in sync
+
+`.vibe/skills/` contains **both** `restaurant-info` and `restaurant-vision`, as
+byte-identical copies of their `.claude/skills/` counterparts. When you change a
+reference file under `.claude/skills/`, copy the same change to `.vibe/skills/`
+or the two agents will disagree:
+
+```bash
+cp .claude/skills/restaurant-info/references/menu.md \
+   .vibe/skills/restaurant-info/references/menu.md
+```
+
+## 📚 Skills
+
+### `.claude/skills/restaurant-info/` — canonical restaurant data
+- `references/business-info.md` — story, contacts, address, opening hours
+- `references/menu.md` — full menu with prices, allergen/HACCP notes
+- `references/chef-and-wine.md` — chef bio, Marika Urbani, wine list
+
+Use for **all factual content**: dish names, prices, hours, contacts.
+
+### `.claude/skills/restaurant-vision/` — brand and voice
+- `references/identity.md` — brand pillars, visual identity
+- `references/vision.md` — website purpose, goals, audiences
+- `references/tone-of-voice.md` — writing style, vocabulary
+- `references/website-plan.md` — implementation roadmap
+
+Use for **messaging, voice, and tone** decisions.
+
+## 📄 Pages
+
+| Page | Purpose | Main sections |
+|------|---------|---------------|
+| `index.html` | Home | Hero, "La nostra cucina", "La nostra storia", Menù Degustazione CTA, "Dalla cucina" gallery |
+| `chef.html` | Chef | Marco Taglione bio, 9-stop career timeline, Marika Urbani, certifications |
+| `menu.html` | Menu | Degustazione "Sapere" (5 courses, € 50), wine pairings, antipasti / primi / secondi / dessert / cioccolato, HACCP + allergen notes |
+| `vini.html` | Wine | "La carta dei vini", "La cantina" (oltre 100 etichette), "Degustazione vini" (3 calici € 20 · 5 calici € 35) |
+| `contatti.html` | Contact | "Dove trovarci", "Recapiti", "Orari di apertura" — **no embedded map** |
+| `404.html` | Not found | Minimal page with nav back into the site |
+
+> `vini.html` is organised by narrative sections, **not** by wine region.
+> There are no per-region (Piemonte / Toscana / Bianchi) blocks.
 
 ## 🎨 Design System
 
-**Colors**: #14110f (bg), #1d1916 (cards), #c9a24b (gold), #ece6dd (text)  
-**Fonts**: Cormorant Garamond (serif), Jost (sans-serif)  
-**Layout**: 1240px max-width, mobile-first, responsive  
-**Components**: Hexagonal logo, CSS-only mobile nav, cards with gold hover
+Defined as CSS custom properties at the top of `css/main.css`:
 
-## 🔄 Development Workflow
+| Token | Value | Role |
+|-------|-------|------|
+| `--bg` | `#2b3037` | Deep slate — page background |
+| `--bg-soft` | `#343a43` | Logo slate — cards / surfaces |
+| `--bg-deep` | `#23272d` | Footer / darkest band |
+| `--text` | `#ece8de` | Ivory, from the logo wordmark |
+| `--muted` | `#a8aeb8` | Cool secondary text |
+| `--muted-soft` | `#8b919b` | Tertiary / captions |
+| `--brass` | `#c2a368` | Brass accent |
+| `--brass-soft` | `#d8bd8b` | Lighter brass |
+| `--maxw` | `1240px` | Container max width |
 
-### Content Update Process
+**Fonts**: Cormorant Garamond (`--serif`), Jost (`--sans`), loaded from Google Fonts.
 
-1. **Update canonical data first** in skill reference files
-2. **Propagate** changes to corresponding HTML files
-3. **Test** with Vite dev server
+**Breakpoints** (all `max-width`): `900px` (desktop ↔ mobile nav), `860px`,
+`700px`, `560px`, `480px`. Plus `prefers-reduced-motion` and `print` rules.
 
-### Content Sources
+**Components**: hexagonal logo mark, CSS-only mobile nav (checkbox toggle),
+cards with brass hover, `.menu-group` / `.menu-item` dotted-leader menu rows,
+persistent WhatsApp reservation bar.
 
-| Type | Location | Priority |
-|------|----------|----------|
-| Business/Contact Info | `.claude/skills/restaurant-info/references/business-info.md` | High |
-| Menu | `.claude/skills/restaurant-info/references/menu.md` | High |
-| Chef/Wine | `.claude/skills/restaurant-info/references/chef-and-wine.md` | High |
-| Brand Identity | `.claude/skills/restaurant-vision/references/identity.md` | Medium |
-| Brand Voice | `.claude/skills/restaurant-vision/references/tone-of-voice.md` | Medium |
+## 🔄 Content Update Workflow
 
-### Commands
-
-```bash
-# Vite development
-npm install
-npm run dev          # Port 3000
-npm run build        # Production build
-npm run preview      # Port 4173
-
-# Simple server
-python3 -m http.server 8000
-```
+1. **Update canonical data first** in `.claude/skills/*/references/`
+2. **Mirror to `.vibe/skills/`** (see sync note above)
+3. **Propagate** to the HTML pages
+4. **Check cross-page references** — dish names appear in `index.html` copy and
+   image `alt` text, not just `menu.html`
+5. **Test**: `npm run dev`, then `npm run build`
 
 ## 🎯 Hierarchy of Truth
 
-1. **ai/AGENT.md** - Technical architecture
-2. **.claude/skills/restaurant-info/** - Factual data
-3. **.claude/skills/restaurant-vision/** - Brand guidelines
-4. **.vibe/skills/restaurant-vision/** - Additional context
-5. **HTML files** - Implementation
+1. **CLAUDE.md** (this file) — technical architecture
+2. **`.claude/skills/restaurant-info/`** — factual data
+3. **`.claude/skills/restaurant-vision/`** — brand guidelines
+4. **HTML files** — implementation
+
+## 🚀 Deployment
+
+GitHub Pages via `.github/workflows/deploy.yml` on push to `main`.
+
+> **⚠️ The deploy does NOT run `npm run build`.** The workflow copies the raw
+> sources (`*.html`, `css/`, `src/`, `assets/`) into `_site/` and publishes
+> those. What ships is the source, unbundled and unminified — `dist/` is never
+> deployed.
+>
+> Consequences worth knowing:
+> - Vite is a **local dev convenience only**; `npm run build` is a check that
+>   things still compile, not a release step.
+> - Edits to `css/main.css` and `src/main.js` go live exactly as written, so
+>   they must run natively in the browser (no bare module imports, no TS).
+> - Any new top-level file or directory must be added to the `cp` line in
+>   `deploy.yml` or it will not be published.
+
+- **Repository**: https://github.com/AndreaRR18/sapere_sapore
+- **Published site**: https://andrearr18.github.io/sapere_sapore/
 
 ## 🔗 Related Documentation
 
-- **[Full Technical Docs](ai/AGENT.md)**
-- **[Restaurant Data](.claude/skills/restaurant-info/SKILL.md)**
-- **[Brand Vision](.claude/skills/restaurant-vision/SKILL.md)**
-- **[Vite Instructions](README-VITE.md)**
-- **[Project Overview](README.md)**
+- [Restaurant Data](.claude/skills/restaurant-info/SKILL.md)
+- [Brand Vision](.claude/skills/restaurant-vision/SKILL.md)
+- [Vite Instructions](README-VITE.md)
+- [Project Overview](README.md)
 
 ---
 
-**Project**: Sapore è Sapere Restaurant Website  
-**Version**: 1.0.0  
-**Last Updated**: June 22, 2026  
-**Primary Config**: `ai/AGENT.md`
+**Project**: Sapore è Sapere Restaurant Website
+**Version**: 1.0.0
+**Last Updated**: 4 August 2026
