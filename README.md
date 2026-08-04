@@ -33,18 +33,18 @@ Cucina creativa di pesce, piatti originali e abbinamenti inediti nati dalle espe
 ```
 .
 ├── index.html          # Home - Benvenuti, cucina, storia
-├── ristorante.html     # Il Ristorante - Storia, atmosfera, filosofia
 ├── chef.html           # Lo Chef - Bio Marco Taglione, Marika Urbani
 ├── menu.html           # Menù - Antipasti, Primi, Secondi, Dolci, prezzi
 ├── vini.html           # Vini - Cantina con oltre 100 etichette
 ├── contatti.html       # Contatti - Orari, indirizzo, prenotazioni
+├── 404.html            # Pagina non trovata
 ├── 
 ├── src/
 │   └── main.js          # Entry point JavaScript (ES module)
 ├── 
 ├── css/
-│   ├── main.css         # Tema principale (30KB+ - nuovo design)
-│   └── style.css        # Tema vecchio (10KB - backup)
+│   ├── main.css         # Foglio di stile del sito (~33KB) - l'unico caricato
+│   └── style.css        # File morto: non referenziato da nessuna pagina
 ├── 
 ├── assets/
 │   ├── favicon.svg       # Icona del sito
@@ -112,13 +112,13 @@ Cucina creativa di pesce, piatti originali e abbinamenti inediti nati dalle espe
 | Pagina | Descrizione | Nav |
 |--------|-------------|-----|
 | `index.html` | Home con hero, cucina, storia, degustazione | ✅ |
-| `ristorante.html` | Storia, atmosfera, filosofia del ristorante | ✅ |
 | `chef.html` | Biografia chef Marco Taglione e pasticcera Marika Urbani | ✅ |
 | `menu.html` | Menù completo con antipasti, primi, secondi, dessert, prezzi | ✅ |
-| `vini.html` | Selezione vini con regioni e bottiglie | ✅ |
-| `contatti.html` | Orari, indirizzo, mappa, social, prenotazioni | ✅ |
+| `vini.html` | Carta dei vini, cantina (oltre 100 etichette), degustazione | ✅ |
+| `contatti.html` | Orari, indirizzo, social, prenotazioni | ✅ |
+| `404.html` | Pagina non trovata | — |
 
-> **Nota**: La pagina `galleria.html` è stata incorporata nella struttura generica e può essere aggiunta in futuro.
+> **Nota**: `contatti.html` non include una mappa incorporata; l'indirizzo è in testo.
 
 ## 💻 Sviluppo Locale
 
@@ -166,18 +166,18 @@ I contenuti canonici (menù, prezzi, bio chef, contatti) sono mantenuti nel sist
 - **Dati Ristorante**: `.claude/skills/restaurant-info/references/business-info.md`
 - **Menù**: `.claude/skills/restaurant-info/references/menu.md`
 - **Chef/Vini**: `.claude/skills/restaurant-info/references/chef-and-wine.md`
-- **Brand & Vision**: `.claude/skills/restaurant-vision/` e `.vibe/skills/restaurant-vision/`
+- **Brand & Vision**: `.claude/skills/restaurant-vision/`
 
 ### Documentazione Tecnica:
-- **Configurazione Completa**: `ai/AGENT.md`
+- **Configurazione Completa**: `CLAUDE.md`
 - **Struttura Progetto**: Questo file
 - **Istruzioni Vite**: `README-VITE.md`
 
-**Regola**: Aggiorna prima i file nei directory `restaurant-info` e `restaurant-vision`, poi propaga le modifiche alle pagine HTML.
+**Regola**: Aggiorna prima i file nei directory `restaurant-info` e `restaurant-vision`, poi rispecchia le modifiche in `.vibe/skills/` (copia identica di `.claude/skills/`) e infine propagale alle pagine HTML.
 
 ## 🎨 Design
 
-- **Tema**: Scuro elegante (#14110f) con accenti dorati (#c9a24b)
+- **Tema**: Ardesia scura (#2b3037) con accenti ottone (#c2a368)
 - **Font**: Cormorant Garamond (serif) + Jost (sans-serif)
 - **Responsive**: Mobile-first, adattato a tutti i device
 - **Accessibilità**: Contrasto AA, navigazione tastiera, motion ridotto

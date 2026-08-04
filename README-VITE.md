@@ -43,11 +43,11 @@ npm run preview
 ```
 Sapore è Sapere/
 ├── index.html           # Home page
-├── ristorante.html      # Restaurant page
 ├── chef.html            # Chef biography
 ├── menu.html            # Complete menu
 ├── vini.html            # Wine selection
 ├── contatti.html        # Contact & reservations
+├── 404.html             # Not-found page
 ├── 
 ├── src/
 │   └── main.js          # Main JavaScript entry point (ES module)
@@ -103,18 +103,18 @@ Sapore è Sapere/
 ## 🌐 Available Pages
 
 - `/index.html` - Home page with hero, cuisine highlights, story, tasting menu CTA
-- `/ristorante.html` - Restaurant story, atmosphere, and philosophy
 - `/chef.html` - Chef Marco Taglione biography and Marika Urbani pastry chef section
 - `/menu.html` - Complete menu with antipasti, primi, secondi, dessert, prices
-- `/vini.html` - Wine selection with regional organization and pairing options
-- `/contatti.html` - Contact information, hours, address, map, social links, reservations
+- `/vini.html` - Wine list, cellar (100+ labels), and tasting-pairing options
+- `/contatti.html` - Contact information, hours, address, social links, reservations
+- `/404.html` - Not-found page
 
 ## 🔧 Configuration
 
 ### Vite Configuration
 
 The `vite.config.js` file is configured for:
-- Multi-page application (6 entry points: index, ristorante, chef, menu, vini, contatti)
+- Multi-page application (6 entry points: index, chef, menu, vini, contatti, 404)
 - Development server on port 3000
 - Static assets in `/assets` directory
 - Output to `/dist` directory
@@ -122,11 +122,11 @@ The `vite.config.js` file is configured for:
 ### Agent Configuration
 
 The project uses a modular agent configuration system:
-- **Primary**: `ai/AGENT.md` - Complete technical documentation
+- **Primary**: `CLAUDE.md` - Complete technical documentation
 - **Claude Skills**: `.claude/skills/` - Restaurant data and brand guidelines
-- **Vibe Skills**: `.vibe/skills/` - Additional brand context
+- **Vibe Skills**: `.vibe/skills/` - A mirror of `.claude/skills/`; keep both in sync
 
-For complete website structure and development guidelines, see `ai/AGENT.md`.
+For complete website structure and development guidelines, see `CLAUDE.md`.
 
 ### Base Path
 
