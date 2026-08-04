@@ -34,16 +34,20 @@ export default defineConfig({
     rollupOptions: {
       // Define all HTML files as entry points
       input: {
-        index: resolve(__dirname, 'index.html'),
-        chef: resolve(__dirname, 'chef.html'),
-        menu: resolve(__dirname, 'menu.html'),
-        vini: resolve(__dirname, 'vini.html'),
-        contatti: resolve(__dirname, 'contatti.html'),
-        notfound: resolve(__dirname, '404.html')
+        index: resolve(import.meta.dirname, 'index.html'),
+        chef: resolve(import.meta.dirname, 'chef.html'),
+        menu: resolve(import.meta.dirname, 'menu.html'),
+        vini: resolve(import.meta.dirname, 'vini.html'),
+        contatti: resolve(import.meta.dirname, 'contatti.html'),
+        notfound: resolve(import.meta.dirname, '404.html')
       }
     }
   },
   
-  // Public directory for static assets
-  publicDir: 'assets'
+  // No public directory: every asset is referenced from HTML/CSS and so is
+  // resolved and fingerprinted by the bundler. Pointing publicDir at 'assets'
+  // made Vite serve that tree at the root as well, which both warned in dev
+  // ("use /images/... instead of /assets/images/...") and shipped every image
+  // twice in dist/ — once raw, once hashed.
+  publicDir: false
 });
