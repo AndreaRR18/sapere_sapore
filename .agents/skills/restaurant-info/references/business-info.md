@@ -23,6 +23,15 @@ atti a valorizzare i piatti del menù.
 - **Indirizzo:** Via Marcello Mastroianni snc, 03100 Frosinone (FR)
 - **Social:** Instagram — "Seguici su Instagram per non perdere le novità"
 
+## Dati legali
+
+- **Titolare:** Marco Taglione — è anche il titolare del trattamento indicato
+  in `privacy.html`.
+- **Forma giuridica:** da confermare (ditta individuale o società). Se è una
+  società, il titolare del trattamento è la società, non la persona.
+- **Partita IVA:** non ancora nota. Va indicata sul sito (art. 35 DPR 633/72):
+  quando arriva, aggiungerla all'informativa e al footer di ogni pagina.
+
 ## Orari di apertura
 
 | Giorno     | Pranzo        | Cena          |
