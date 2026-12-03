@@ -21,11 +21,11 @@ Cucina creativa di pesce, piatti originali e abbinamenti inediti nati dalle espe
 **Static Site with Vite for Development**
 
 - **Framework**: Nessuno (Static HTML/CSS)
-- **Build Tool**: [Vite](https://vitejs.dev/) 5.x (solo per sviluppo locale)
+- **Build Tool**: [Vite](https://vitejs.dev/) 8.x (solo per sviluppo locale)
 - **Language**: HTML5 + CSS3 puro
-- **Fonts**: Cormorant Garamond (serif) + Jost (sans-serif) da Google Fonts
+- **Fonts**: Cormorant Garamond (serif) + Jost (sans-serif), auto-ospitati in `assets/fonts/` (WOFF2)
 - **Responsive**: Sì, mobile-first con breakpoints
-- **Performance**: Zero runtime JavaScript, loading ottimizzato
+- **Performance**: JavaScript minimo e facoltativo (progressive enhancement: il sito funziona anche senza); zero richieste a server di terzi
 - **Accessibilità**: ARIA, focus styles, reduced motion support
 
 ## 📁 Struttura
@@ -37,6 +37,7 @@ Cucina creativa di pesce, piatti originali e abbinamenti inediti nati dalle espe
 ├── menu.html           # Menù - Antipasti, Primi, Secondi, Dolci, prezzi
 ├── vini.html           # Vini - Cantina con oltre 100 etichette
 ├── contatti.html       # Contatti - Orari, indirizzo, prenotazioni
+├── privacy.html        # Informativa privacy (GDPR) — link nel footer di ogni pagina
 ├── 404.html            # Pagina non trovata
 ├── 
 ├── src/
@@ -47,6 +48,7 @@ Cucina creativa di pesce, piatti originali e abbinamenti inediti nati dalle espe
 ├── 
 ├── assets/
 │   ├── favicon.svg       # Icona del sito
+│   ├── fonts/            # Font WOFF2 self-hosted (Cormorant Garamond, Jost)
 │   └── images/           # Tutte le immagini organizzate per categoria
 │       ├── restaurant/   # Foto del ristorante (interni, esterni)
 │       │   ├── restaurant_1.jpg
@@ -73,9 +75,10 @@ Cucina creativa di pesce, piatti originali e abbinamenti inediti nati dalle espe
 │       │   └── italian_accademy.png
 │       └── logo/          # Logo e brand
 ├── 
-├── ai/                    # Configurazione agent (principale)
-│   └── AGENT.md          # Documentazione tecnica completa
-├── .claude/              # Skills di Claude
+├── AGENTS.md             # Guida canonica per ogni agente AI (fonte primaria)
+├── CLAUDE.md             # Claude Code: importa AGENTS.md + specifiche Claude
+├── GEMINI.md             # Gemini CLI: rimando ad AGENTS.md
+├── .agents/              # Skills canoniche (unica copia reale)
 │   └── skills/
 │       ├── restaurant-info/   # Dati canonici del ristorante
 │       │   ├── SKILL.md
@@ -90,12 +93,7 @@ Cucina creativa di pesce, piatti originali e abbinamenti inediti nati dalle espe
 │               ├── vision.md
 │               ├── tone-of-voice.md
 │               └── website-plan.md
-├── .vibe/                # Skills di Vibe
-│   └── skills/
-│       └── restaurant-vision/ # Contesto addizionale brand
-│           ├── SKILL.md
-│           └── references/
-│               └── [stessi file di .claude]
+├── .claude/              # Claude Code: skills con un symlink per skill
 ├── 
 ├── package.json          # Dipendenze Vite e script
 ├── vite.config.js        # Configurazione Vite per multi-page
@@ -115,6 +113,7 @@ Cucina creativa di pesce, piatti originali e abbinamenti inediti nati dalle espe
 | `menu.html` | Menù completo con antipasti, primi, secondi, dessert, prezzi | ✅ |
 | `vini.html` | Carta dei vini, cantina (oltre 100 etichette), degustazione | ✅ |
 | `contatti.html` | Orari, indirizzo, social, prenotazioni | ✅ |
+| `privacy.html` | Informativa privacy (GDPR): il sito non raccoglie dati (no form, cookie, analytics), prenotazione tramite link WhatsApp, hosting GitHub Pages, diritti | — (footer) |
 | `404.html` | Pagina non trovata | — |
 
 > **Nota**: `contatti.html` non include una mappa incorporata; l'indirizzo è in testo.
@@ -162,17 +161,18 @@ Il file `.nojekyll` evita che GitHub processi i file con Jekyll.
 I contenuti canonici (menù, prezzi, bio chef, contatti) sono mantenuti nel sistema di skills. 
 
 ### Fonti principali:
-- **Dati Ristorante**: `.claude/skills/restaurant-info/references/business-info.md`
-- **Menù**: `.claude/skills/restaurant-info/references/menu.md`
-- **Chef/Vini**: `.claude/skills/restaurant-info/references/chef-and-wine.md`
-- **Brand & Vision**: `.claude/skills/restaurant-vision/`
+- **Dati Ristorante**: `.agents/skills/restaurant-info/references/business-info.md`
+- **Menù**: `.agents/skills/restaurant-info/references/menu.md`
+- **Chef/Vini**: `.agents/skills/restaurant-info/references/chef-and-wine.md`
+- **Brand & Vision**: `.agents/skills/restaurant-vision/`
 
 ### Documentazione Tecnica:
-- **Configurazione Completa**: `CLAUDE.md`
+- **Configurazione Completa**: `AGENTS.md`
+- **Specifiche Claude Code**: `CLAUDE.md`
 - **Struttura Progetto**: Questo file
 - **Istruzioni Vite**: `README-VITE.md`
 
-**Regola**: Aggiorna prima i file nei directory `restaurant-info` e `restaurant-vision`, poi rispecchia le modifiche in `.vibe/skills/` (copia identica di `.claude/skills/`) e infine propagale alle pagine HTML.
+**Regola**: Aggiorna prima i file nelle directory `restaurant-info` e `restaurant-vision` dentro `.agents/skills/`, poi propaga le modifiche alle pagine HTML. Non serve rispecchiare nulla: `.agents/skills/` è l'unica copia reale ed è letta direttamente da Mistral Vibe, Codex e Gemini CLI; `.claude/skills/` contiene solo un symlink per skill, così anche Claude Code legge la stessa identica copia.
 
 ## 🎨 Design
 
@@ -183,8 +183,7 @@ I contenuti canonici (menù, prezzi, bio chef, contatti) sono mantenuti nel sist
 
 ## 🔗 Links Utili
 
-- [Google Fonts - Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond)
-- [Google Fonts - Jost](https://fonts.google.com/specimen/Jost)
+- [Fontsource](https://fontsource.org/) — sorgente dei file WOFF2 auto-ospitati in `assets/fonts/`
 - [Vite Documentation](https://vitejs.dev/)
 
 ## ✨ Features
@@ -199,6 +198,7 @@ I contenuti canonici (menù, prezzi, bio chef, contatti) sono mantenuti nel sist
 - ✅ Accessibilità completa
 - ✅ SEO ready (meta tags, structure)
 - ✅ Performance ottimizzata
+- ✅ Privacy: nessun cookie di profilazione, nessuna risorsa caricata da server di terzi, informativa GDPR nel footer di ogni pagina
 
 ## 📄 License
 

@@ -6,6 +6,59 @@
    Motion is tasteful and fully respects prefers-reduced-motion.
    ========================================================= */
 
+/* ============ Self-hosted fonts ============
+   WOFF2 files live in assets/fonts/ so the site makes NO requests
+   to third-party servers (privacy: no IP shared with font CDNs). */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/cormorant-garamond-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/cormorant-garamond-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/cormorant-garamond-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('../assets/fonts/jost-300.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/jost-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/jost-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/jost-600.woff2') format('woff2');
+}
+
 /* ============ Design Tokens ============ */
 :root {
   /* Cool slate base, sampled from the logo (#3a3f48) */
@@ -756,11 +809,9 @@ section { padding: clamp(60px, 9vw, 100px) 0; }
   gap: clamp(14px, 4vw, 28px);
   flex-wrap: wrap;
   padding: 12px clamp(16px, 5vw, 32px);
-  /* entrance */
-  transform: translateY(100%);
-  transition: transform 0.5s var(--ease);
+  /* Visible by default: the entrance is a CSS-only animation (below), so the
+     booking button works with JavaScript disabled, as privacy.html states. */
 }
-.reserve-bar.is-ready { transform: none; }
 
 .reserve-bar__text {
   font-family: var(--serif);
@@ -794,9 +845,13 @@ section { padding: clamp(60px, 9vw, 100px) 0; }
 }
 .reserve-bar__icon { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
 
-/* Gentle attention pulse on the action (motion-safe) */
+/* Slide-in entrance and gentle attention pulse (motion-safe, no JS needed) */
 @media (prefers-reduced-motion: no-preference) {
-  .reserve-bar.is-ready .reserve-bar__btn { animation: reservePulse 3.6s ease-in-out 1s infinite; }
+  .reserve-bar { animation: reserveIn 0.5s var(--ease) both; }
+  @keyframes reserveIn {
+    from { transform: translateY(100%); }
+  }
+  .reserve-bar__btn { animation: reservePulse 3.6s ease-in-out 1s infinite; }
   @keyframes reservePulse {
     0%, 92%, 100% { box-shadow: 0 0 0 0 rgba(194, 163, 104, 0.0); }
     96% { box-shadow: 0 0 0 8px rgba(194, 163, 104, 0.18); }
@@ -898,7 +953,6 @@ table.hours td { text-align: right; color: var(--muted); padding: 11px 0; border
     transition-duration: 0.001ms !important;
   }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
-  .reserve-bar { transform: none; }
 }
 
 /* ============ Print ============ */

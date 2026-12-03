@@ -47,6 +47,7 @@ Sapore è Sapere/
 ├── menu.html            # Complete menu
 ├── vini.html            # Wine selection
 ├── contatti.html        # Contact & reservations
+├── privacy.html         # Informativa privacy (GDPR)
 ├── 404.html             # Not-found page
 ├── 
 ├── src/
@@ -83,15 +84,14 @@ Sapore è Sapere/
 │       │   └── italian_accademy.png
 │       └── logo/          # Brand logo
 ├── 
-├── ai/                    # Agent configuration
-│   └── AGENT.md          # Complete technical documentation
-├── .claude/              # Claude Agent skills
+├── AGENTS.md              # Canonical guide for every AI agent (primary source)
+├── CLAUDE.md              # Claude Code: imports AGENTS.md + Claude specifics
+├── GEMINI.md              # Gemini CLI: pointer to AGENTS.md
+├── .agents/               # Canonical skills (the only real copy)
 │   └── skills/
 │       ├── restaurant-info/
 │       └── restaurant-vision/
-├── .vibe/                # Vibe agent skills
-│   └── skills/
-│       └── restaurant-vision/
+├── .claude/               # Claude Code: skills/, one symlink per skill
 ├── 
 ├── vite.config.js       # Vite configuration
 ├── package.json         # Dependencies and scripts
@@ -106,6 +106,7 @@ Sapore è Sapere/
 - `/menu.html` - Complete menu with antipasti, primi, secondi, dessert, prices
 - `/vini.html` - Wine list, cellar (100+ labels), and tasting-pairing options
 - `/contatti.html` - Contact information, hours, address, social links, reservations
+- `/privacy.html` - Informativa privacy (GDPR)
 - `/404.html` - Not-found page
 
 ## 🔧 Configuration
@@ -113,19 +114,25 @@ Sapore è Sapere/
 ### Vite Configuration
 
 The `vite.config.js` file is configured for:
-- Multi-page application (6 entry points: index, chef, menu, vini, contatti, 404)
+- Multi-page application (7 entry points: index, chef, menu, vini, contatti, privacy, 404)
 - Development server on port 3000
 - Static assets in `/assets` directory
 - Output to `/dist` directory
 
 ### Agent Configuration
 
-The project uses a modular agent configuration system:
-- **Primary**: `CLAUDE.md` - Complete technical documentation
-- **Claude Skills**: `.claude/skills/` - Restaurant data and brand guidelines
-- **Vibe Skills**: `.vibe/skills/` - A mirror of `.claude/skills/`; keep both in sync
+The project is configured for any AI coding agent, not just one:
 
-For complete website structure and development guidelines, see `CLAUDE.md`.
+- **Canonical**: `AGENTS.md` — complete technical documentation, read by Mistral
+  Vibe, Codex, Copilot, Cursor, Gemini CLI, Zed, Windsurf, Aider and others
+- **Claude Code**: `CLAUDE.md` — imports `AGENTS.md` and adds Claude-specific notes
+- **Gemini CLI**: `GEMINI.md` — points at `AGENTS.md`
+- **Skills**: `.agents/skills/` — the cross-agent standard location and the only
+  real copy. Claude Code only reads `.claude/skills/`, so that folder holds one
+  symlink per skill (not a directory-level symlink, which Claude Code does not
+  follow). There is nothing to keep in sync.
+
+For complete website structure and development guidelines, see `AGENTS.md`.
 
 ### Base Path
 
@@ -175,7 +182,7 @@ If you prefer to go back to the simple static HTML approach without Vite:
 
 ## 📝 Notes
 
-- This setup uses Vite 5.x
+- This setup uses Vite 8.x
 - All HTML files are treated as entry points
 - The site works perfectly as static HTML/CSS - Vite just adds development convenience
 - No runtime JavaScript is required for the site to function
