@@ -21,6 +21,7 @@ dist/
 
 # Cache
 *.cache
+.vite/
 
 # Environment
 .env

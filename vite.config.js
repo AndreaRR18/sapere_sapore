@@ -39,6 +39,7 @@ export default defineConfig({
         menu: resolve(import.meta.dirname, 'menu.html'),
         vini: resolve(import.meta.dirname, 'vini.html'),
         contatti: resolve(import.meta.dirname, 'contatti.html'),
+        privacy: resolve(import.meta.dirname, 'privacy.html'),
         notfound: resolve(import.meta.dirname, '404.html')
       }
     }

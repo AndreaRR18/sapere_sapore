@@ -82,18 +82,13 @@ function initReveals() {
         }
       });
     },
-    { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
+    // threshold 0, not a ratio: an element taller than ~8 viewports (the
+    // privacy notice on a phone) can never show 12% of itself at once, and
+    // would stay invisible forever. The negative rootMargin keeps the delay.
+    { threshold: 0, rootMargin: '0px 0px -8% 0px' }
   );
 
   targets.forEach((el) => observer.observe(el));
-}
-
-/* ---- Reserve bar: reveal after a small scroll, mark page ready ---- */
-function initReserveBar() {
-  const bar = document.querySelector('.reserve-bar');
-  if (!bar) return;
-  // Show immediately; the CSS slide-in handles the entrance.
-  requestAnimationFrame(() => bar.classList.add('is-ready'));
 }
 
 /* ---- Close the mobile menu after following a link ---- */
@@ -110,7 +105,6 @@ function initMobileNav() {
 function init() {
   initHeaderScroll();
   initReveals();
-  initReserveBar();
   initMobileNav();
 }
 
