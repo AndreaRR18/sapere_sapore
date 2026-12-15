@@ -9,7 +9,7 @@ Cucina creativa di pesce, piatti originali e abbinamenti inediti nati dalle espe
 
 - **Nome**: Sapore è Sapere
 - **Indirizzo**: Via Marcello Mastroianni snc, 03100 Frosinone (FR) ⭐
-- **Telefono**: +39 0775 1561428
+- **Telefono**: +39 0775 324486
 - **Email**: Sapore.sapere@libero.it
 - **Instagram**: @ristorantesaporeesapere
 - **Apertura**: 23 Maggio 2019
