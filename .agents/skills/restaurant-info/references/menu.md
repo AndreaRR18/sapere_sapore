@@ -16,20 +16,18 @@
 
 | Piatto | Prezzo |
 |--------|--------|
-| Ostriche farfalline | € 3 al pezzo |
-| Ostriche Gillardeau | € 9 al pezzo |
-| Crocchette fritte di baccalà mantecato, crema di patate dolci e cipolle rosse marinate ^ | € 16,00 |
+| Sfera di baccalà fritto con dolce e amaro di limone e menta ^ | € 14,00 |
+| Gamberi fritti, crema di patate dolci e cipolle rosse marinate ^ | € 16,00 |
 | Insalata di mare ^ | € 17,00 |
 | Tagliatelle di seppia, pomodorini alla brace, scamorza affumicata e salsa bbq ^ | € 18,00 |
 | Crudo di salmone stagionato con crema di avocado agrodolce e crumble agli agrumi ^ | € 18,00 |
-| Tartare di tonno tagliata al coltello, sale, pepe e olio buono con semi di sesamo tostati ^ | € 21,00 |
 
 ## Primi Piatti
 
 | Piatto | Prezzo |
 |--------|--------|
 | Tagliolini all'uovo con scampi e vaniglia ^ | € 18,00 |
-| Calamarata con calamari, datterino giallo e limone ^ | € 20,00 |
+| Scialatielli di pasta fresca ai lupini di mare ^ | € 20,00 |
 | Ravioli con gamberi e capesante, bisque alleggerita, olio al basilico, taralli e limone ^ | € 20,00 |
 | Gnocchetti di patate allo scoglio ^ | € 22,00 |
 
@@ -39,22 +37,18 @@
 |--------|--------|
 | Salmone alla brace con zucchine al forno ^ | € 20,00 |
 | Baccalà alla brace con ceci, rosmarino e limone ^ | € 22,00 |
-| Pesce spada al forno con patate, pomodorini, capperi e olive ^ | € 24,00 |
+| Tonno tataki, salsa di soia, zenzero, sesamo e limone con lattughino e cipollotto fresco ^ | € 24,00 |
 | Frittura di calamari ^ | € 24,00 |
-| Pescato del giorno in base al mercato | € 7 all'etto |
-
-> Il pescato del giorno viene servito intero e non è previsto il porzionamento
-> da parte del personale.
+| Polpo arrostito con crema di zucca e semi misti tostati ^ | € 26,00 |
 
 ## Dessert
 
 | Piatto | Prezzo |
 |--------|--------|
 | Tiramisù ^ | € 6,00 |
-| Bavarese lampone e cioccolato fondente con frolla al cacao ^ | € 8,00 |
-| Tartelletta con crema al limone e fragole fresche | € 8,00 |
+| Panettone artigianale siciliano Mulara al naturale con chantilly alla strega | € 8,00 |
+| Torta di mele calda con crema inglese alla cannella | € 8,00 |
 | Cioccolato, noccioline e pop corn ^ (senza glutine) | € 9,00 |
-| Tagliata di frutta | € 15,00 |
 
 ### Degustazione di cioccolato artigianale
 
@@ -68,6 +62,10 @@
 
 - Servizio — € 2
 - Acqua — € 3
+
+## Piatti fuori menù
+
+Per conoscere i piatti disponibili e i relativi prezzi, chiedere al personale di sala.
 
 ## Allergeni (avviso obbligatorio)
 

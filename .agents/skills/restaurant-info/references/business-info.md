@@ -19,7 +19,7 @@ atti a valorizzare i piatti del menù.
 ## Contatti
 
 - **E-Mail:** Sapore.sapere@libero.it
-- **Telefono:** +39 0775 1561428
+- **Telefono:** +39 0775 324486
 - **Indirizzo:** Via Marcello Mastroianni snc, 03100 Frosinone (FR)
 - **Social:** Instagram — "Seguici su Instagram per non perdere le novità"
 
